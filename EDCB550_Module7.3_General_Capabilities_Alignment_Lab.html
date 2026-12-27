@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDCB550 | General Capabilities Alignment Lab</title>
+<style>
+:root{--purple:#270d36;--red:#c91424;--ink:#28242d;--muted:#625a68;--lilac:#f5eff8;--line:#d9cde0;--green:#176644;--amber:#8b4c08}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f8;font-family:Arial,Helvetica,sans-serif;color:var(--ink);font-size:16px;line-height:1.55}
+main{max-width:900px;margin:auto;padding:24px}
+header{background:var(--purple);color:white;border-bottom:5px solid var(--red);padding:28px 32px;border-radius:12px 12px 0 0}
+.kicker{font-size:.77rem;letter-spacing:.11em;font-weight:700;text-transform:uppercase;color:#e4cce9;margin:0 0 8px}
+h1{font-size:clamp(1.65rem,4vw,2.3rem);line-height:1.18;margin:0 0 12px}
+header p{margin:0;color:#f3eaf7}
+.panel{background:white;border:1px solid var(--line);padding:26px 30px;border-radius:0 0 12px 12px}
+.progress-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;font-size:.9rem;color:var(--purple)}
+progress{appearance:none;width:100%;height:10px;border:0;border-radius:10px;margin:8px 0 22px;background:var(--lilac);accent-color:var(--purple);overflow:hidden}
+progress::-webkit-progress-bar{background:var(--lilac)}progress::-webkit-progress-value{background:var(--purple)}progress::-moz-progress-bar{background:var(--purple)}
+.tag{display:inline-block;background:var(--lilac);color:var(--purple);padding:3px 10px;border-radius:5px;font-weight:700;font-size:.8rem}
+h2{color:var(--purple);line-height:1.25;margin:10px 0 12px;font-size:1.4rem}
+h3{color:var(--purple);font-size:1.05rem;margin:0 0 5px}
+.scenario{background:#f5f2f6;border-left:4px solid var(--purple);padding:15px 18px;margin:0 0 18px}
+fieldset{padding:0;margin:0;border:0;min-width:0}
+legend{font-weight:700;margin:0 0 12px;padding:0}
+.option{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid var(--line);border-radius:8px;margin:0 0 10px;cursor:pointer}
+.option:hover{background:#f9f6fb}
+.option:has(input:checked){border:2px solid var(--purple);padding:12px 14px;background:var(--lilac)}
+input[type=radio]{margin-top:5px;flex:0 0 auto;accent-color:var(--purple);width:17px;height:17px}
+button{font:inherit;font-weight:700;background:var(--purple);color:white;border:2px solid var(--purple);border-radius:7px;padding:10px 17px;cursor:pointer;min-height:44px}
+button.secondary{background:white;color:var(--purple)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1177b5;outline-offset:3px}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:19px}
+.feedback{padding:16px 18px;border-left:4px solid var(--green);background:#edf8f1;margin:18px 0 0;border-radius:5px}
+.feedback.review{border-color:var(--amber);background:#fff6e9}
+.feedback p{margin:7px 0 0}
+.note{color:var(--muted);font-size:.88rem;margin:15px 0 0}
+.summary-list{padding-left:1.5em}
+.summary-list li{margin:10px 0}
+textarea{display:block;width:100%;resize:vertical;min-height:105px;border:1px solid #97889e;border-radius:6px;padding:10px;font:inherit;margin-top:8px}
+.summary-label{font-weight:700;color:var(--purple);display:block;margin-top:20px}
+.footer{font-size:.83rem;color:var(--muted);margin:16px 2px}
+a{color:var(--purple)}
+[hidden]{display:none!important}
+@media(max-width:560px){main{padding:9px}header{padding:22px 18px}.panel{padding:20px 16px}.progress-row{font-size:.85rem}.actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">EDCB550 · Module 7.3</p>
+<h1>General Capabilities Alignment Lab</h1>
+<p>Choose teaching decisions that strengthen both disciplinary knowledge and capability development.</p>
+</header>
+<section class="panel" aria-label="Formative activity">
+<div class="progress-row"><span id="position">Scenario 1 of 7</span><span id="score">0 checked</span></div>
+<progress id="progress" max="7" value="0" aria-label="Scenarios checked"></progress>
+<div id="question-area">
+<span class="tag" id="tag"></span>
+<h2 id="question-title" tabindex="-1"></h2>
+<p class="scenario" id="scenario"></p>
+<form id="form">
+<fieldset id="choices"><legend id="prompt"></legend><div id="options"></div></fieldset>
+<div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+<div class="actions"><button type="button" class="secondary" id="back">Previous</button><button type="submit" id="check" disabled>Check response</button><button type="button" id="next" hidden>Next scenario →</button></div>
+</form>
+<p class="note">Select one response, check it, then read the feedback before continuing. You can revisit checked scenarios.</p>
+</div>
+<div id="summary" hidden>
+<h2 id="summary-title" tabindex="-1">Review your decisions</h2>
+<p id="result"></p>
+<p>Use the feedback to identify what you would do differently in your own planning. A first-attempt score is a formative check, not a grade.</p>
+<ol class="summary-list" id="review-list"></ol>
+<h3>Transfer to Assessment Task 2</h3>
+<label class="summary-label" for="reflection">Choose one resource from your developing folio. What will students learn, which capability will you explicitly develop, and what evidence will show their progress?</label>
+<textarea id="reflection" placeholder="Record your planning decision here…"></textarea>
+<div class="actions"><button class="secondary" type="button" id="review-last">Review scenarios</button><button type="button" id="copy">Copy reflection</button><button class="secondary" type="button" id="restart">Start again</button></div>
+<p id="copy-status" class="note" role="status"></p>
+<p class="note">Reflection is not submitted or stored. Copy it to your own notes before closing or restarting this activity.</p>
+</div>
+</section>
+<p class="footer">Independent formative practice · No personal information is requested or sent. Results are not recorded in Canvas. Curriculum reference: <a href="https://www.australiancurriculum.edu.au/help/general-capabilities/" target="_blank" rel="noopener noreferrer">ACARA General Capabilities</a>.</p>
+</main>
+<script>
+"use strict";
+const questions=[
+{tag:"Curriculum alignment",title:"Start with the intended learning",scenario:"A Year 8 class is learning how businesses respond to market opportunities. A teacher plans a group pitch for a bicycle repair service and lists all seven General Capabilities.",prompt:"What is the most defensible next step in planning?",options:["Keep all seven capabilities because a business pitch is a complex authentic activity.","Identify the curriculum knowledge and skills, select relevant capabilities, and specify what students will practise and demonstrate.","Assign each group a different capability to cover so all seven appear across the lesson.","Assess the pitch presentation quality first, then identify the capabilities it appears to demonstrate."],answer:1,feedback:["A rich task creates opportunities, but does not ensure all seven capabilities are taught or developed.","Start with the curriculum goal. Choose capabilities that deepen that learning, then plan explicit teaching and evidence of progress.","Distributing capability labels may give superficial coverage. Each student still needs targeted opportunities to learn the intended skills.","Presentation quality alone cannot demonstrate the business knowledge or capability development intended."],takeaway:"Curriculum intent → relevant capability → explicit instruction → evidence."},
+{tag:"Critical and Creative Thinking",title:"Teach students how to evaluate",scenario:"The repair business can trial a community stall (projected surplus $80) or a mobile booking service (projected surplus $40). The mobile service may be more convenient for customers.",prompt:"Which approach most effectively prepares novice learners to make a reasoned recommendation?",options:["Ask students to choose the more creative option and present their reasons.","Give students a blank decision matrix and ask them to locate their own evaluation criteria.","Model how to compare financial return, convenience and risk using the supplied data, then guide students through another comparison.","Ask students to select the option with the highest projected surplus and move directly to product design."],answer:2,feedback:["Creativity matters, but students also need criteria and business knowledge to evaluate options.","A matrix is useful after students understand the criteria and process. The blank tool alone offers limited guidance.","Model the use of criteria and evidence, then provide supported practice before expecting independent evaluation.","Financial return is important, but selecting only the highest figure overlooks trade-offs and alternative criteria."],takeaway:"Model evidence-based reasoning before independent problem-solving."},
+{tag:"Digital Literacy",title:"Make technology serve the learning",scenario:"Students use a spreadsheet to explore how demand affects the expected surplus of the mobile repair business. The setup cost is $240 and the contribution after variable costs is $10 per repair.",prompt:"Which resource best develops Digital Literacy and business reasoning together?",options:["Model the formula for projected surplus, guide students to change repair numbers, and ask them to explain the effect and verify a result manually.","Provide a completed spreadsheet with a graph and ask students to copy it into a presentation.","Ask students to search for a spreadsheet template and select the most professional one.","Give students the final surplus figures and let them use formatting tools to make a visually engaging table."],answer:0,feedback:["Students learn how a digital tool models a business relationship and verify its accuracy. They must also interpret the result.","A completed graph may support interpretation, but copying it does not demonstrate students' spreadsheet or modelling skills.","Searching and selecting tools can be useful, but visual professionalism is not sufficient evidence of appropriate financial modelling.","Formatting has a purpose, but this task does not develop the ability to model or interpret changes in demand."],takeaway:"Explicitly teach digital processes, verification and interpretation."},
+{tag:"Ethical Understanding",title:"Reason about competing interests",scenario:"The business wants to advertise its mobile repairs as 'always available within one hour'. It can only reliably deliver this service on weekends.",prompt:"Which task provides the strongest evidence of Ethical Understanding?",options:["Have students design the most persuasive advertisement to maximise bookings.","Have students list ethical words such as honesty, respect and fairness.","Ask students to vote on whether the advertisement is ethical and tally the results.","Teach the meaning of truthful representation, then ask students to compare stakeholder consequences and revise the claim with a written justification."],answer:3,feedback:["Persuasiveness alone may conflict with accuracy and consumer interests.","Vocabulary is useful groundwork, but students must apply the concepts to a decision.","A vote reveals preferences but does not necessarily reveal ethical reasoning.","Students apply an ethical principle, weigh impacts on customers and the business, and justify an alternative."],takeaway:"Teach ethical concepts and ask students to justify decisions in context."},
+{tag:"Personal and Social capability",title:"Plan for collaboration, not just grouping",scenario:"Four students must recommend a business strategy. During earlier group tasks, one student dominated while others copied the final answer.",prompt:"Which adjustment would best develop collaboration while checking individual learning?",options:["Give everyone the same group mark to encourage cooperation.","Model respectful disagreement and turn-taking, assign rotating roles, require an individual recommendation before discussion and collect a brief individual exit response.","Allow the strongest student to lead the group while the others listen and take notes.","Replace the group task with independent writing and identify Personal and Social capability because students manage their own time."],answer:1,feedback:["A shared mark alone does not teach collaboration or reveal individual understanding.","Explicit routines support participation. Individual responses make each student's reasoning visible before and after the discussion.","A leader can support organisation, but this arrangement may reinforce the participation problem.","Independent work can develop self-management, but this choice does not address the stated collaboration need."],takeaway:"Structure interaction and collect individual evidence of learning."},
+{tag:"Intercultural Understanding",title:"Investigate cultural contexts authentically",scenario:"Students compare how small businesses respond to the needs of customers in two culturally diverse communities. The teacher wants students to develop Intercultural Understanding.",prompt:"Which resource is most appropriate?",options:["A worksheet asking students to list typical characteristics of each cultural group.","A comparison of two international logos, focusing on why each design looks different.","Credible accounts from businesses and community members, with prompts to distinguish individual perspectives, compare context-specific needs and avoid generalisations.","A competition in which students design a product based on what they assume people from a particular cultural group prefer."],answer:2,feedback:["Broad group characteristics can encourage stereotypes rather than an understanding of diverse perspectives.","Logo comparisons may be a starting point but need contextual evidence and careful interpretation.","Contextual sources and the distinction between evidence and assumptions support reasoned intercultural understanding.","Product design based on assumed preferences risks reinforcing stereotypes. Use credible evidence and authentic perspectives instead."],takeaway:"Use contextual evidence and avoid treating communities as homogeneous."},
+{tag:"Assessment and feedback",title:"Look for learning, not labels",scenario:"Students have completed a guided comparison of business options. The teacher wants to assess whether they can independently apply Critical and Creative Thinking alongside economic reasoning.",prompt:"Which follow-up provides the most useful evidence?",options:["Give a new business scenario with similar criteria and changed data; ask each student to justify a recommendation, then use responses to identify what needs reteaching.","Ask students to identify the names of the capabilities used in the original activity.","Repeat the original scenario with the model response visible and record who finishes first.","Ask each group to rate how confident its members feel about critical thinking."],answer:0,feedback:["An independent application task provides evidence of whether students can transfer the reasoning process; responses can guide feedback and reteaching.","Naming a capability is not evidence that students can apply its associated skills.","Repeating with the answer visible may support practice but cannot establish independent application.","Confidence can inform reflection, but it should not replace evidence of actual performance."],takeaway:"Check transfer through a new task and respond to the evidence."}
+];
+const $=id=>document.getElementById(id);
+let index=0, responses=Array(questions.length).fill(null), selection=null;
+function updateProgress(){const checked=responses.filter(x=>x!==null).length;$("progress").value=checked;$("score").textContent=checked+" of "+questions.length+" checked";$("position").textContent="Scenario "+(index+1)+" of "+questions.length;}
+function render(focus=true){
+ $("summary").hidden=true;$("question-area").hidden=false;const q=questions[index];selection=responses[index];updateProgress();
+ $("tag").textContent=q.tag;$("question-title").textContent=q.title;$("scenario").textContent=q.scenario;$("prompt").textContent=q.prompt;
+ $("options").replaceChildren();
+ q.options.forEach((text,i)=>{const label=document.createElement("label");label.className="option";const input=document.createElement("input");input.type="radio";input.name="answer";input.value=String(i);input.checked=selection===i;input.disabled=responses[index]!==null;input.addEventListener("change",()=>{selection=i;$("check").disabled=false;});const span=document.createElement("span");span.textContent=String.fromCharCode(65+i)+". "+text;label.append(input,span);$("options").append(label);});
+ $("back").disabled=index===0;$("feedback").hidden=true;$("feedback").replaceChildren();
+ $("check").hidden=responses[index]!==null;$("check").disabled=selection===null;
+ $("next").hidden=responses[index]===null;$("next").textContent=index===questions.length-1?"Review results →":"Next scenario →";
+ if(responses[index]!==null)showFeedback();if(focus)$("question-title").focus();
+}
+function showFeedback(){
+ const q=questions[index],value=responses[index],correct=value===q.answer;
+ const f=$("feedback");f.className="feedback"+(correct?"":" review");f.replaceChildren();const title=document.createElement("strong");title.textContent=correct?"Correct — well reasoned.":"Not quite — consider this.";const selected=document.createElement("p");selected.textContent=q.feedback[value];f.append(title,selected);
+ if(!correct){const best=document.createElement("p");best.textContent="Better choice: "+String.fromCharCode(65+q.answer)+". "+q.options[q.answer]+" "+q.feedback[q.answer];f.append(best);}
+ const takeaway=document.createElement("p");takeaway.textContent="Key takeaway: "+q.takeaway;f.append(takeaway);f.hidden=false;
+}
+$("form").addEventListener("submit",event=>{event.preventDefault();if(selection===null||responses[index]!==null)return;responses[index]=selection;updateProgress();document.querySelectorAll("input[name=answer]").forEach(el=>el.disabled=true);$("check").hidden=true;$("next").hidden=false;showFeedback();$("next").focus();});
+$("back").addEventListener("click",()=>{if(index>0){index--;render();}});
+$("next").addEventListener("click",()=>{if(responses[index]===null)return;if(index<questions.length-1){index++;render();}else showSummary();});
+function showSummary(){
+ $("question-area").hidden=true;$("summary").hidden=false;$("position").textContent="Completed";const n=responses.filter((r,i)=>r===questions[i].answer).length;$("result").textContent="First-attempt result: "+n+" of "+questions.length+" decisions correct.";
+ $("review-list").replaceChildren();questions.forEach((q,i)=>{const li=document.createElement("li");const b=document.createElement("strong");b.textContent=(responses[i]===q.answer?"Correct: ":"Review: ")+q.tag+". ";li.append(b,document.createTextNode(q.takeaway));$("review-list").append(li);});$("summary-title").focus();
+}
+$("review-last").addEventListener("click",()=>{index=questions.length-1;render();});
+$("copy").addEventListener("click",async()=>{const t=$("reflection").value.trim();if(!t){$("copy-status").textContent="Write a reflection before copying.";return;}try{await navigator.clipboard.writeText(t);$("copy-status").textContent="Reflection copied.";}catch(e){$("reflection").focus();$("reflection").select();$("copy-status").textContent="Text selected. Use Ctrl+C or Command+C to copy it."; }});
+$("restart").addEventListener("click",()=>{if($("reflection").value.trim()&&!window.confirm("Start again? Your reflection will be cleared. Copy it first if needed."))return;responses=Array(questions.length).fill(null);index=0;$("reflection").value="";$("copy-status").textContent="";render();});
+render(false);
+</script>
+</body>
+</html>
