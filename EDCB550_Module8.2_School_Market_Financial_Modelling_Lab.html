@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EDCB550 · School market financial modelling lab</title>
+<style>
+:root{--p:#270d36;--red:#d71920;--light:#f4eff6;--ink:#27232b;--border:#d9cde0;--green:#176642;--bad:#a31920;--white:#fff}*{box-sizing:border-box}body{margin:0;background:#f8f7fa;color:var(--ink);font:16px/1.55 Arial,sans-serif}main{max-width:960px;margin:auto;padding:18px}header{background:var(--p);color:white;border-bottom:5px solid var(--red);padding:24px 28px;border-radius:12px 12px 0 0}header p{margin:0 0 4px;font-size:.85rem;font-weight:700;letter-spacing:.04em}h1{font-size:clamp(1.6rem,4vw,2.35rem);line-height:1.13;margin:0}h2{font-size:1.28rem;color:var(--p);margin:0 0 12px}h3{font-size:1.05rem;color:var(--p);margin:16px 0 7px}p{margin:8px 0}section{margin:18px 0;background:white;border:1px solid var(--border);border-radius:10px;padding:22px}.lead{font-size:1.05rem}.note{font-size:.9rem;color:#4c414f}.formula{background:var(--light);border-left:4px solid var(--p);padding:11px 14px;margin-top:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.metric{background:var(--light);padding:13px;border-radius:8px}.metric strong{display:block;font-size:1.65rem;color:var(--p);font-variant-numeric:tabular-nums}.metric small{display:block}.model{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:14px 0}label{font-weight:bold;display:block}input[type=number]{font:inherit;width:100%;margin:5px 0;padding:9px;border:1px solid #897b91;border-radius:5px;background:#fff}button{background:var(--p);color:#fff;border:0;border-radius:6px;font:inherit;font-weight:700;padding:10px 16px;cursor:pointer}button:hover{background:#482256}button.secondary{background:#fff;color:var(--p);border:1px solid var(--p)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b64d00;outline-offset:2px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.barrow{display:grid;grid-template-columns:100px 1fr 90px;align-items:center;gap:9px;margin:10px 0}.track{height:18px;background:#eee;border-radius:4px;overflow:hidden}.bar{height:100%;width:0;background:var(--p)}.expense{background:var(--red)}.barrow output{text-align:right;font-variant-numeric:tabular-nums}.status{font-weight:bold;min-height:1.6em}.negative{color:var(--bad)!important}.positive{color:var(--green)!important}fieldset{border:1px solid var(--border);border-radius:8px;margin:13px 0;padding:13px}legend{font-weight:bold;color:var(--p);padding:0 6px}.choice{display:flex;gap:9px;align-items:flex-start;padding:7px 10px;border-radius:6px;margin:4px 0;font-weight:normal;background:#f8f7fa}.choice input{margin-top:.38em;flex:none}.response{max-width:230px}.feedback{padding:10px;margin:10px 0 0;border-radius:6px;background:var(--light);min-height:24px}.feedback:empty{display:none}.feedback.correct{background:#e8f6ee;color:#125233}.feedback.incorrect{background:#fff0ef;color:#812025}.score{font-weight:bold;background:var(--light);border-left:4px solid var(--p);padding:12px}.reflect{font-size:.95rem}footer{font-size:.85rem;color:#574961;padding:12px 0;text-align:center}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border-bottom:1px solid var(--border);padding:8px;text-align:left}th{background:var(--p);color:white}td:nth-child(n+2),th:nth-child(n+2){text-align:right}caption{text-align:left;color:var(--p);font-weight:bold;padding-bottom:5px}details{margin:10px 0}summary{font-weight:bold;color:var(--p);cursor:pointer}@media(max-width:500px){main{padding:8px}section{padding:14px}header{padding:19px}th,td{padding:6px;font-size:.88rem}.barrow{grid-template-columns:75px 1fr 70px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body><main>
+<header><p>EDCB550 · MODULE 8.2 · FORMATIVE ACTIVITY</p><h1>School market financial modelling lab</h1><p style="margin-top:12px;font-weight:normal">Predict, test, interpret and justify</p></header>
+<section aria-labelledby="start">
+<h2 id="start">Start with the business problem</h2>
+<p class="lead">A Year 8 school market stall buys 20 products at $3 each, pays a $30 stall fee and sells products for $7 each. It expects 15 sales. Can the stall cover its cash outlay?</p>
+<p class="note">All figures are fictional. Stock and stall fees are paid upfront; no future proceeds from unsold stock are counted. The cash surplus or shortfall is a simplified event cash outcome, not accounting profit.</p>
+<div class="formula"><strong>Worked example</strong><br>Stock outlay = 20 × $3 = $60<br>Total outlay = $60 + $30 = $90<br>Revenue = 15 × $7 = $105<br>Cash outcome = $105 − $90 = <strong>$15 surplus</strong></div>
+<p>Before using the model, predict what will happen if the stall sells only 12 items.</p>
+</section>
+<section aria-labelledby="modelheading"><h2 id="modelheading">1. Test your prediction</h2>
+<p>Change one variable at a time. Check that the results make sense before you interpret them.</p>
+<div class="model">
+<div><label for="stock">Stock purchased</label><input id="stock" type="number" min="0" max="1000" step="1" value="20"></div>
+<div><label for="cost">Cost per item ($)</label><input id="cost" type="number" min="0" max="10000" step=".01" value="3"></div>
+<div><label for="fee">Stall fee ($)</label><input id="fee" type="number" min="0" max="10000" step=".01" value="30"></div>
+<div><label for="price">Selling price ($)</label><input id="price" type="number" min="0" max="10000" step=".01" value="7"></div>
+<div><label for="sold">Items expected to sell</label><input id="sold" type="number" min="0" max="20" step="1" value="15"></div>
+</div>
+<div class="actions"><button type="button" id="resetModel" class="secondary">Reset original figures</button></div>
+<p id="modelStatus" class="status" role="status" aria-live="polite"></p>
+<div class="grid" aria-live="polite" aria-atomic="true">
+<div class="metric"><small>Sales revenue</small><strong id="revenue">$105.00</strong><small id="revFormula">15 × $7</small></div>
+<div class="metric"><small>Total cash outlay</small><strong id="outlay">$90.00</strong><small id="costFormula">$60 + $30</small></div>
+<div class="metric"><small>Cash outcome</small><strong id="outcome">$15.00</strong><small id="outcomeLabel">Surplus</small></div>
+<div class="metric"><small>Minimum whole sales to cover cash outlay</small><strong id="minimum">13</strong><small id="minimumLabel">Within stock available</small></div>
+</div>
+<div aria-label="Visual comparison of revenue and cash outlay" style="margin-top:18px">
+<div class="barrow"><span>Revenue</span><div class="track" aria-hidden="true"><div id="barRev" class="bar"></div></div><output id="barRevValue">$105.00</output></div>
+<div class="barrow"><span>Cash outlay</span><div class="track" aria-hidden="true"><div id="barCost" class="bar expense"></div></div><output id="barCostValue">$90.00</output></div>
+</div>
+<p class="note">The visual comparison uses the larger of the two amounts as the full bar length. It is not a prediction of consumer demand.</p>
+</section>
+<section aria-labelledby="quizheading"><h2 id="quizheading">2. Check your disciplinary understanding</h2>
+<p>All four questions use the original assumptions unless a change is specified. Predict your answer, use the model to check, then select or enter your answer. Feedback appears immediately when you check each question.</p>
+<form id="quiz" novalidate>
+<fieldset id="q1"><legend>1. Lower demand</legend><p>The stall sells 12 items at $7. Enter the signed cash outcome in dollars (use a minus sign for a shortfall).</p><label for="a1" class="response">Cash outcome ($)<input type="number" id="a1" step=".01"></label><button type="button" data-check="1">Check answer</button><div id="f1" class="feedback" role="status" aria-live="polite"></div></fieldset>
+<fieldset id="q2"><legend>2. Covering the cash outlay</legend><p>At $7 per item, what is the minimum number of whole items the stall must sell to cover its $90 outlay?</p><label for="a2" class="response">Minimum items<input type="number" id="a2" min="0" step="1"></label><button type="button" data-check="2">Check answer</button><div id="f2" class="feedback" role="status" aria-live="polite"></div></fieldset>
+<fieldset id="q3"><legend>3. Price and demand</legend><p>The stall raises its price to $8 but sells only 11 items. Which statement is best supported by the figures?</p>
+<label class="choice"><input type="radio" name="a3" value="a">A higher price always increases the cash surplus.</label>
+<label class="choice"><input type="radio" name="a3" value="b">Revenue falls to $88, producing a $2 cash shortfall; the effect of price depends on sales volume.</label>
+<label class="choice"><input type="radio" name="a3" value="c">The cash outlay falls automatically when fewer products sell.</label>
+<button type="button" data-check="3">Check answer</button><div id="f3" class="feedback" role="status" aria-live="polite"></div></fieldset>
+<fieldset id="q4"><legend>4. Professional judgement</legend><p>A student enters the correct formula but cannot explain why the outlay stays at $90 when sales fall. What should the teacher do next?</p>
+<label class="choice"><input type="radio" name="a4" value="a">Move to a more complex simulation because the spreadsheet formula is correct.</label>
+<label class="choice"><input type="radio" name="a4" value="b">Ask the student to improve the colour and layout of the spreadsheet.</label>
+<label class="choice"><input type="radio" name="a4" value="c">Re-model the difference between items purchased and sold, guide another example, and check the explanation independently.</label>
+<button type="button" data-check="4">Check answer</button><div id="f4" class="feedback" role="status" aria-live="polite"></div></fieldset>
+<div class="score" id="score" role="status" aria-live="polite">Checked: 0 of 4. Correct: 0 of 4.</div><div class="actions"><button type="button" class="secondary" id="resetQuiz">Reset questions</button></div>
+</form></section>
+<section aria-labelledby="reflection"><h2 id="reflection">3. Reflect as a future teacher</h2>
+<p class="reflect">How would you use the model to make financial reasoning visible without doing the thinking for students? Consider a prediction, a modelled calculation, a guided example and an independent explanation. What would you change for students unfamiliar with spreadsheets?</p>
+<details><summary>Compare your thinking with an example</summary><p>Ask students to predict the direction and amount of a change before using technology; model the relationship between stock, sales and cash outlay; provide a partially completed table and explicitly demonstrate the formula; then remove the prompts when students are ready. Use a new scenario and ask students to explain the result, not just report it. A calculator and a labelled paper table can provide an equivalent learning pathway.</p></details>
+<p class="note">This is an ungraded formative activity. Nothing is submitted or transmitted, and individual responses are not saved or recorded in Canvas.</p>
+</section>
+<footer>EDCB550 · Commerce and Business education · Module 8.2</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), ids=['stock','cost','fee','price','sold'];
+const initial=[20,3,30,7,15],money=n=>new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD'}).format(n);
+function calculate(stock,cost,fee,price,sold){const cents=x=>Math.round(x*100);let out=stock*cents(cost)+cents(fee),rev=sold*cents(price),p=cents(price);return{out:out/100,rev:rev/100,result:(rev-out)/100,minimum:out===0?0:p===0?null:Math.ceil(out/p),possible:stock*p>=out,stockCost:stock*cents(cost)/100};}
+function renderModel(){const inputs=ids.map($);$('sold').max=$('stock').value||'0';const values=inputs.map(x=>x.valueAsNumber);let valid=inputs.every(x=>x.value!==''&&x.checkValidity())&&values[4]<=values[0];if(!valid){$('modelStatus').textContent='Enter valid non-negative figures and ensure sales do not exceed stock.';for(const id of ['revenue','outlay','outcome','minimum','barRevValue','barCostValue'])$(id).textContent='—';for(const id of ['revFormula','costFormula','outcomeLabel','minimumLabel'])$(id).textContent='';$('barRev').style.width='0';$('barCost').style.width='0';return;}
+const m=calculate(...values);$('modelStatus').textContent='';$('revenue').textContent=money(m.rev);$('outlay').textContent=money(m.out);$('outcome').textContent=money(m.result);$('outcome').className=m.result<0?'negative':m.result>0?'positive':'';$('outcomeLabel').textContent=m.result>0?'Surplus':m.result<0?'Shortfall':'Break-even';$('revFormula').textContent=values[4]+' × '+money(values[3]);$('costFormula').textContent=money(m.stockCost)+' + '+money(values[2]);$('minimum').textContent=m.minimum===null?'Not possible':m.minimum;$('minimumLabel').textContent=m.possible?'Within stock available':'Cannot cover outlay with available stock';const scale=Math.max(m.rev,m.out,1);$('barRev').style.width=100*m.rev/scale+'%';$('barCost').style.width=100*m.out/scale+'%';$('barRevValue').textContent=money(m.rev);$('barCostValue').textContent=money(m.out);}
+ids.forEach(id=>$(id).addEventListener('input',renderModel));$('resetModel').addEventListener('click',()=>{ids.forEach((id,i)=>$(id).value=initial[i]);renderModel();});
+const result=[null,null,null,null];const choices=n=>document.querySelector('input[name="a'+n+'"]:checked')?.value;
+function score(){const checked=result.filter(x=>x!==null).length,correct=result.filter(x=>x===true).length;$('score').textContent='Checked: '+checked+' of 4. Correct: '+correct+' of 4.'+(correct===4?' All correct. Now explain what the results mean and reflect on the teaching decisions.':'');}
+function check(n){let answer=n<=2?$('a'+n).valueAsNumber:choices(n);let box=$('f'+n);if(answer===undefined||Number.isNaN(answer)){box.textContent='Enter or select an answer before checking.';box.className='feedback';return;}
+let ok,yes,no;
+if(n===1){ok=Math.abs(answer+6)<.001;yes='Correct. 12 × $7 = $84 revenue; $84 − $90 = −$6, a cash shortfall.';no='Not quite. Calculate revenue using the 12 items sold, then subtract the full $90 cash outlay. A shortfall has a negative sign.';}
+if(n===2){ok=answer===13;yes='Correct. $90 ÷ $7 = 12.86 (rounded), so 13 whole sales are needed. Revenue at 13 sales is $91.';no='Not quite. Divide the cash outlay by the selling price and round UP to a whole item. Twelve sales generate only $84.';}
+if(n===3){ok=answer==='b';yes='Correct. 11 × $8 = $88; the $90 outlay remains unchanged, giving a $2 shortfall. Demand is an assumption, not a guaranteed response to price.';no='Recalculate using 11 sales at $8. Remember that all stock and the fee were paid upfront, and the higher price does not guarantee a higher surplus.';}
+if(n===4){ok=answer==='c';yes='Correct. The formula alone is not evidence of conceptual understanding. Re-model, practise and recheck the underlying financial reasoning.';no='A correct formula may hide a misconception. Choose an instructional response that addresses the distinction between purchasing stock and selling stock.';}
+result[n-1]=ok;box.textContent=ok?yes:no;box.className='feedback '+(ok?'correct':'incorrect');score();}
+document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>check(Number(b.dataset.check))));
+function clearOne(n){result[n-1]=null;$('f'+n).textContent='';$('f'+n).className='feedback';score();}
+['a1','a2'].forEach((id,i)=>$(id).addEventListener('input',()=>clearOne(i+1)));[3,4].forEach(n=>document.querySelectorAll('input[name="a'+n+'"]').forEach(x=>x.addEventListener('change',()=>clearOne(n))));
+$('resetQuiz').addEventListener('click',()=>{$('quiz').reset();for(let n=1;n<=4;n++)clearOne(n);});
+$('quiz').addEventListener('submit',e=>e.preventDefault());renderModel();score();
+</script></body></html>
